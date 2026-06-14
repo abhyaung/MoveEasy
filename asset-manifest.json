@@ -1,0 +1,37 @@
+{
+  "files": {
+    "main.css": "/MoveEasy/static/css/main.b3b1f17c.css",
+    "main.js": "/MoveEasy/static/js/main.1e1d731e.js",
+    "static/js/453.92f486d5.chunk.js": "/MoveEasy/static/js/453.92f486d5.chunk.js",
+    "static/media/enterp.webp": "/MoveEasy/static/media/enterp.8c86e030b14f6c2f2a40.webp",
+    "static/media/packres.webp": "/MoveEasy/static/media/packres.23b14fd536095470fccf.webp",
+    "static/media/service2.webp": "/MoveEasy/static/media/service2.cb8ebb676880dba6539b.webp",
+    "static/media/instamnt.webp": "/MoveEasy/static/media/instamnt.4abe5b8924e5b1f2186b.webp",
+    "static/media/4Wheelr.webp": "/MoveEasy/static/media/4Wheelr.b2bf1cef017fa3908095.webp",
+    "static/media/2Wheeler.webp": "/MoveEasy/static/media/2Wheeler.b1a66a59df8d844b2a1c.webp",
+    "static/media/service1.webp": "/MoveEasy/static/media/service1.d349317ed9604fb36e09.webp",
+    "static/media/background.webp": "/MoveEasy/static/media/background.13ce29a1a06d1e950ffc.webp",
+    "static/media/quotation.webp": "/MoveEasy/static/media/quotation.d806b8f5b57b10fe27b5.webp",
+    "static/media/chatlogo.webp": "/MoveEasy/static/media/chatlogo.ffdb86609f6a9aa6bdb6.webp",
+    "static/media/packersmovers.jpg": "/MoveEasy/static/media/packersmovers.09c9e87a8e1e97784e02.jpg",
+    "static/media/packerss.jpg": "/MoveEasy/static/media/packerss.5218f33d7afe3def04f2.jpg",
+    "static/media/moverss.jpg": "/MoveEasy/static/media/moverss.7906aed058e4864920aa.jpg",
+    "static/media/bike.jpeg": "/MoveEasy/static/media/bike.92b7824e28b4029b0b3a.jpeg",
+    "static/media/truckkk.jpg": "/MoveEasy/static/media/truckkk.354884ee074994b3886e.jpg",
+    "static/media/logo.jpg": "/MoveEasy/static/media/logo.abb78b0f40569e894151.jpg",
+    "static/media/longg.avif": "/MoveEasy/static/media/longg.4980f5b0ff0211b0385e.avif",
+    "static/media/asd.webp": "/MoveEasy/static/media/asd.a6b33871bee8595f3877.webp",
+    "static/media/scooter.webp": "/MoveEasy/static/media/scooter.dece391c8354df1abe76.webp",
+    "static/media/cycle.webp": "/MoveEasy/static/media/cycle.32a93103e22ace28b697.webp",
+    "static/media/red.webp": "/MoveEasy/static/media/red.7636de1d08bd8a0eff47.webp",
+    "static/media/longg.webp": "/MoveEasy/static/media/longg.3c262a226d1b7b7fc192.webp",
+    "index.html": "/MoveEasy/index.html",
+    "main.b3b1f17c.css.map": "/MoveEasy/static/css/main.b3b1f17c.css.map",
+    "main.1e1d731e.js.map": "/MoveEasy/static/js/main.1e1d731e.js.map",
+    "453.92f486d5.chunk.js.map": "/MoveEasy/static/js/453.92f486d5.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b3b1f17c.css",
+    "static/js/main.1e1d731e.js"
+  ]
+}
