@@ -1,14 +1,5 @@
-import mongoose from 'mongoose';
+import { model } from "../db/dynamo.js";
 
-const pricingSchema = new mongoose.Schema({
-    origin: { type: String, required: true },
-    destination: { type: String, required: true },
-    distance: { type: Number, required: true },
-    duration: { type: String, required: true },
-    mode: { type: String, required: true },
-    vehicletype: { type: mongoose.Schema.Types.ObjectId, ref: 'vehicle' },
-    ratePerMile: { type: Number, required: true },
-    totalCost: { type: Number, required: true }
-}, { timestamps: true });
-
-export const Pricing = mongoose.model('Pricing', pricingSchema);
+// Fields: origin, destination, distance, duration, mode, vehicletype,
+// ratePerMile, totalCost
+export const Pricing = model("Pricing");

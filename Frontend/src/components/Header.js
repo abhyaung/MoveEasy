@@ -75,12 +75,12 @@ function Header() {
     return (
         <nav className='nav'>
             <div className="nav-links">
-                <a className="nav-link" href="/" style={{ color: '#F5F5DC' }}>
+                <a className="nav-link" href={`${process.env.PUBLIC_URL}/`} style={{ color: '#F5F5DC' }}>
                     <img src={Logo} height="30px" width="125px" />
                 </a>
-                <a className="nav-link" href="/TrackPackage" style={{ color: '#F5F5DC' }}>TrackPackage</a>
-                <a className="nav-link" href="/Login" style={{ color: '#F5F5DC' }}>Login</a>
-                <a className="nav-link" href="/customersupport" style={{ color: '#F5F5DC' }}>Support</a>
+                <a className="nav-link" href={`${process.env.PUBLIC_URL}/TrackPackage`} style={{ color: '#F5F5DC' }}>TrackPackage</a>
+                <a className="nav-link" href={`${process.env.PUBLIC_URL}/Login`} style={{ color: '#F5F5DC' }}>Login</a>
+                <a className="nav-link" href={`${process.env.PUBLIC_URL}/customersupport`} style={{ color: '#F5F5DC' }}>Support</a>
                 
 
 

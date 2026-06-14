@@ -3,54 +3,70 @@ import { Pricing } from '../models/Pricing.js';
 import { Vehicle } from '../models/vehicle.js';
 // import { createNotification } from '../controllers/notificationController';
 import axios from 'axios';
-import mongoose from 'mongoose';
 
-// Ensure your API key is securely stored and accessed
-const googleMapsApiKey = process.env.GOOGLE_MAPS_API_KEY;
+// Distance is computed with free, key-less, billing-free OpenStreetMap services:
+// Nominatim for geocoding (address -> coordinates) and OSRM for driving distance.
+// These are community demo servers (light rate limits, fine for a demo); for heavy
+// traffic, self-host OSRM/Nominatim or swap in a free-keyed provider.
+const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
+const OSRM_URL = 'https://router.project-osrm.org/route/v1/driving';
+// Nominatim's usage policy requires an identifying User-Agent.
+const GEOCODER_USER_AGENT = 'MoveEasy/1.0 (https://abhyaung.github.io/MoveEasy)';
+
+// Geocode a free-text address to { lat, lon }.
+const geocode = async (query) => {
+    const { data } = await axios.get(NOMINATIM_URL, {
+        params: { q: query, format: 'json', limit: 1 },
+        headers: { 'User-Agent': GEOCODER_USER_AGENT },
+    });
+    if (!Array.isArray(data) || data.length === 0) {
+        throw new Error(`Could not find location for address: ${query}`);
+    }
+    return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+};
 
 // Function to calculate and store distance, returning the pricing document's ID
 const calculateAndStoreDistance = async (origin, destination, vehicleType, mode = 'DRIVING') => {
-    const formattedOrigin = `${origin.Addressline1}, ${origin.Addressline2}, ${origin.city}, ${origin.Zip}`;
-    const formattedDestination = `${destination.DropAddressline1}, ${destination.DropAddressline2}, ${destination.Dropcity}, ${destination.DropZip}`;
+    const formattedOrigin = [origin.Addressline1, origin.Addressline2, origin.city, origin.Zip]
+        .filter(Boolean).join(', ');
+    const formattedDestination = [destination.DropAddressline1, destination.DropAddressline2, destination.Dropcity, destination.DropZip]
+        .filter(Boolean).join(', ');
 
-    const response = await axios.get('https://maps.googleapis.com/maps/api/distancematrix/json', {
-        params: {
-            origins: formattedOrigin,
-            destinations: formattedDestination,
-            mode: mode,
-            key: googleMapsApiKey, // Make sure the API key is securely stored and accessed
-        }
-    });
+    // Geocode both endpoints (sequential to respect Nominatim's ~1 req/sec policy).
+    const from = await geocode(formattedOrigin);
+    const to = await geocode(formattedDestination);
 
-    if (response.data.status === "OK" && response.data.rows[0].elements[0].status === 'OK') {
-        const distanceData = response.data.rows[0].elements[0];
-        const distanceInMiles = Math.round(distanceData.distance.value / 1609.34); // Convert meters to miles without appending any text
-
-        // Fetch the pricing information from the Vehicle model
-        console.log(vehicleType);
-        const vehicleData = await Vehicle.findOne({ vehicletype: vehicleType });
-        console.log("misha", vehicleData);
-        if (!vehicleData) {
-            throw new Error('Vehicle type not found');
-        }
-
-
-        const pricing = new Pricing({
-            origin: formattedOrigin,
-            destination: formattedDestination,
-            distance: distanceInMiles, // Save as a numerical value
-            duration: distanceData.duration.text,
-            mode,
-            vehicleType,
-            ratePerMile: vehicleData.pricing, // Get the pricing from the Vehicle model
-            totalCost: distanceInMiles * vehicleData.pricing, // Calculate the total cost
-        });
-
-        await pricing.save();
-        return pricing._id;
-    } else {
+    // Driving distance via OSRM (note: coordinates are in lon,lat order).
+    const { data: route } = await axios.get(
+        `${OSRM_URL}/${from.lon},${from.lat};${to.lon},${to.lat}`,
+        { params: { overview: 'false' } },
+    );
+    if (route.code !== 'Ok' || !route.routes || route.routes.length === 0) {
         throw new Error('Failed to calculate distance or distance API error');
     }
+
+    const distanceInMiles = Math.max(1, Math.round(route.routes[0].distance / 1609.34));
+    const durationText = `${Math.round(route.routes[0].duration / 60)} mins`;
+
+    // Fetch the pricing information from the Vehicle model
+    const vehicleData = await Vehicle.findOne({ vehicletype: vehicleType });
+    if (!vehicleData) {
+        throw new Error('Vehicle type not found');
+    }
+
+    const pricing = new Pricing({
+        origin: formattedOrigin,
+        destination: formattedDestination,
+        distance: distanceInMiles, // Save as a numerical value
+        duration: durationText,
+        mode,
+        vehicleType,
+        ratePerMile: vehicleData.pricing, // Get the pricing from the Vehicle model
+        totalCost: distanceInMiles * vehicleData.pricing, // Calculate the total cost
+    });
+
+    await pricing.save();
+    return pricing._id;
 };
 
 // Function to create a booking
@@ -58,12 +74,6 @@ export const createBooking = async (req, res) => {
     try {
         // Extracting data from request
         const { Addressline1, Addressline2, city, Zip, DropAddressline1, DropAddressline2, Dropcity, DropZip, mode, vehicleType, status } = req.body;
-
-        // Check for existing bookings that might cause conflicts
-        // const existingBooking = await Booking.findOne({ $or: [{ email: req.body.email }, { phoneno: req.body.phoneno }, { Receiverphoneno: req.body.Receiverphoneno }] });
-        // if (existingBooking) {
-        //     return res.status(409).json({ message: "Booking with provided contact information already exists." });
-        // }
 
         // Calculate distance and store pricing details, getting back the ID of the pricing document
         console.log(vehicleType, 68);
@@ -94,18 +104,6 @@ export const createBooking = async (req, res) => {
 };
 export const getBookings = async (req, res) => {
     try {
-        const dbName = 'moveasy';
-        const collectionName = 'bookings';
-
-        const db = mongoose.connection.db;
-        const collections = await db.listCollections().toArray();
-        const collectionExists = collections.some(c => c.name === collectionName);
-
-        if (!collectionExists) {
-            console.log(`Collection ${collectionName} does not exist in ${dbName}.`);
-            return res.status(404).json({ message: `Collection ${collectionName} does not exist in ${dbName}.` });
-        }
-
         const bookings = await Booking.find();
         if (bookings.length === 0) {
             return res.status(404).json({ message: 'No bookings found.' });
@@ -207,11 +205,11 @@ export const rejectedBooking = async (req, res) => {
 };
 
 export const getPendingBooking = async (req, res) => {
-    try{
+    try {
         const pendingBookings = await Booking.find({ status: 'Pending' });
         res.status(200).json(pendingBookings);
     }
-    catch{
+    catch (error) {
         console.error('Error getPendingBooking booking:', error);
         res.status(500).json({ message: 'Internal server error' });
     }
@@ -219,18 +217,6 @@ export const getPendingBooking = async (req, res) => {
 
 export const getApprovedBooking = async (req, res) => {
     try {
-        const dbName = 'moveasy';
-        const collectionName = 'bookings';
-
-        const db = mongoose.connection.db;
-        const collections = await db.listCollections().toArray();
-        const collectionExists = collections.some(c => c.name === collectionName);
-
-        if (!collectionExists) {
-            console.log(`Collection ${collectionName} does not exist in ${dbName}.`);
-            return res.status(404).json({ message: `Collection ${collectionName} does not exist in ${dbName}.` });
-        }
-
         // Assuming 'status' is the field representing the status of each booking
         const pendingBookings = await Booking.find({ status: 'Approved' });
 
@@ -247,18 +233,6 @@ export const getApprovedBooking = async (req, res) => {
 
 export const getRejectedBooking = async (req, res) => {
     try {
-        const dbName = 'moveasy';
-        const collectionName = 'bookings';
-
-        const db = mongoose.connection.db;
-        const collections = await db.listCollections().toArray();
-        const collectionExists = collections.some(c => c.name === collectionName);
-
-        if (!collectionExists) {
-            console.log(`Collection ${collectionName} does not exist in ${dbName}.`);
-            return res.status(404).json({ message: `Collection ${collectionName} does not exist in ${dbName}.` });
-        }
-
         // Assuming 'status' is the field representing the status of each booking
         const pendingBookings = await Booking.find({ status: 'Rejected' });
 
@@ -274,8 +248,6 @@ export const getRejectedBooking = async (req, res) => {
 }
 export const getCompletedBooking = async (req, res) => {
     try {
-     
-
         // Assuming 'status' is the field representing the status of each booking
         const pendingBookings = await Booking.find({ status: 'Completed' });
 
@@ -291,8 +263,7 @@ export const getCompletedBooking = async (req, res) => {
 }
 export const getBookingByBookingId = async (req, res) => {
     try {
-              
-        const booking = await Booking.find({ Bookingid: req.params.bookingId });
+        const booking = await Booking.find({ Bookingid: Number(req.params.bookingId) });
         if (!booking) {
             return res.status(404).json({ message: 'Booking not found' });
         }
@@ -304,5 +275,3 @@ export const getBookingByBookingId = async (req, res) => {
         res.status(500).json({ message: 'Internal server error' });
     }
 };
-
-

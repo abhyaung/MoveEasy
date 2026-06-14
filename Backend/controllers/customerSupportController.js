@@ -1,5 +1,4 @@
-import { customersupport } from '../models/CustomerSupport.js';
-import mongoose from 'mongoose';
+import { customersupport } from '../models/customersupport.js';
 
 export const createCustomerSupportTicket = async (req, res) => {
     try {
@@ -12,18 +11,6 @@ export const createCustomerSupportTicket = async (req, res) => {
 
 export const getCustomerSupportTickets = async (req, res) => {
     try {
-        const dbName = 'moveasy'; 
-        const collectionName = 'customersupports'; 
-
-        const db = mongoose.connection.db;
-        const collections = await db.listCollections().toArray();
-        const collectionExists = collections.some(c => c.name === collectionName);
-
-        if (!collectionExists) {
-            console.log(`Collection ${collectionName} does not exist in ${dbName}.`);
-            return res.status(404).json({ message: `Collection ${collectionName} does not exist in ${dbName}.` });
-        }
-
         const tickets = await customersupport.find();
         if (tickets.length === 0) {
             return res.status(404).json({ message: 'No tickets found.' });

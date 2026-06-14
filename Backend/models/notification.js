@@ -1,14 +1,5 @@
-import mongoose from 'mongoose';
+import { model } from "../db/dynamo.js";
 
-const notificationSchema = new mongoose.Schema({
-  title: { type: String, required: true },
-  message: { type: String, required: true },
-  recipientType: { type: String, enum: ['Customer', 'DeliveryPartner', 'Admin'], required: true },
-  recipientEmail: { type: String, required: true, ref: 'customers' },  // Manually use the `email` to link to Customer
-  status: { type: String, enum: ['Sent', 'Pending', 'Read'], default: 'Pending' },
-  createdAt: { type: Date, default: Date.now },
-  // Bookingid: { type: mongoose.Schema.Types.ObjectId, ref: 'Booking' }
-});
-
-export const Notification = mongoose.model('Notification', notificationSchema);
-
+// Fields: title, message, recipientType (Customer|DeliveryPartner|Admin),
+// recipientEmail, status (Sent|Pending|Read)
+export const Notification = model("Notification");

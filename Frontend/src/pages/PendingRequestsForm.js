@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -10,7 +11,7 @@ function PendingRequestsForm({ setDeliveryData }) {
 
   const fetchPendingBookings = async () => {
     try {
-      const response = await axios.get('http://localhost:3001/pending-booking');
+      const response = await axios.get(`${API_BASE}/pending-booking`);
       setBookings(response.data);
     } catch (error) {
       console.error('Error fetching bookings:', error);
@@ -21,7 +22,7 @@ function PendingRequestsForm({ setDeliveryData }) {
       ? `Your order has been pickedup by delivery partner` 
       : `Your booking has been rejected.`;
   
-    await axios.post('http://localhost:3001/notifications', {
+    await axios.post(`${API_BASE}/notifications`, {
       title: `Booking ${action}`,
       message,
       recipientEmail: bookings.email,
@@ -31,7 +32,7 @@ function PendingRequestsForm({ setDeliveryData }) {
 
   // const handleApprove = async (booking) => {
   //   try {
-  //     const response = await axios.post('http://localhost:3001/approve-booking', { bookingId: booking._id });
+  //     const response = await axios.post(`${API_BASE}/approve-booking`, { bookingId: booking._id });
   //     if (response.status === 200) {
   //       // Spread the response.data if it's an array, or wrap it if it's an object
   //       const newData = Array.isArray(response.data) ? [...response.data] : [response.data];
@@ -48,7 +49,7 @@ function PendingRequestsForm({ setDeliveryData }) {
   // };
   const handleApprove = async (booking) => {
     try {
-      const response = await axios.post('http://localhost:3001/approve-booking', { bookingId: booking._id });
+      const response = await axios.post(`${API_BASE}/approve-booking`, { bookingId: booking._id });
       if (response.status === 200) {
         // Assuming response.data returns updated bookings
         const newData = Array.isArray(response.data) ? [...response.data] : [response.data];
@@ -63,7 +64,7 @@ function PendingRequestsForm({ setDeliveryData }) {
   
   // const handleReject = async (booking) => {
   //   try {
-  //     const response = await axios.post('http://localhost:3001/rejected-booking', { bookingId: booking._id });
+  //     const response = await axios.post(`${API_BASE}/rejected-booking`, { bookingId: booking._id });
   //     if (response.status === 200) {
   //       setBookings(currentBookings => currentBookings.filter(booking => booking._id !== response.data._id));
   //       sendNotification(booking, 'rejected'); // Send notification for rejection

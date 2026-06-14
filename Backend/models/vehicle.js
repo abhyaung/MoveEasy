@@ -1,16 +1,4 @@
-import mongoose from 'mongoose';
+import { model } from "../db/dynamo.js";
 
-const vehicleSchema = new mongoose.Schema({
-    vehicletype: {
-        type: String,
-        enum: ['car', 'moped', 'cycle', 'Truck', 'cybertruck'],
-        unique: true,
-    },
-    pricing: {
-        type: Number, // Remember to capitalize Number
-        required: true,
-        null: false,
-    },
-});
-
-export const Vehicle = mongoose.model("vehicle", vehicleSchema);
+// Fields: vehicletype (car|moped|cycle|Truck|cybertruck, unique), pricing (Number)
+export const Vehicle = model("vehicle");

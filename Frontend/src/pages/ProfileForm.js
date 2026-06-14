@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -35,7 +36,7 @@ function CustomerProfile() {
     }
     try {
       // Updated URL without '/api' prefix and port set to 3000
-      const response = await axios.get(`http://localhost:3001/customers/${userId}`);
+      const response = await axios.get(`${API_BASE}/customers/${userId}`);
       console.log(response);
       setCustomerData({
         name: response.data.firstname + " " + response.data.lastname || 'N/A',

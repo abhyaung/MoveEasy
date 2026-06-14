@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Form, Button, Card, Container } from 'react-bootstrap';
@@ -38,7 +39,7 @@ function Login() {
       }
 
       try {
-        const response = await fetch('http://localhost:3001/customers', { // Replace '/api/customers' with your actual API endpoint
+        const response = await fetch(`${API_BASE}/customers`, { // Replace '/api/customers' with your actual API endpoint
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -76,7 +77,7 @@ function Login() {
         password: password
       }
       try {
-        const response = await fetch('http://localhost:3001/loginCustomer', { // Replace '/api/customers' with your actual API endpoint
+        const response = await fetch(`${API_BASE}/loginCustomer`, { // Replace '/api/customers' with your actual API endpoint
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

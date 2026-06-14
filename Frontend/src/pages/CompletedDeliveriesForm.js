@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -10,7 +11,7 @@ function CompletedDeliveriesForm() {
 
   const fetchCompletedBookings = async () => {
     try {
-      const response = await axios.get('http://localhost:3001/completed-booking');
+      const response = await axios.get(`${API_BASE}/completed-booking`);
       setBookings(response.data);
     } catch (error) {
       console.error('Error fetching completed bookings:', error);

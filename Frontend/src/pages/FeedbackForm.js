@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState } from 'react';
 
 function FeedbackForm() {
@@ -6,7 +7,7 @@ function FeedbackForm() {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        const response = await fetch('http://localhost:3001/feedbacks', {
+        const response = await fetch(`${API_BASE}/feedbacks`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ content: feedback, type: 'feedback', email })

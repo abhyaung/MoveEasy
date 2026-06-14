@@ -1,5 +1,4 @@
 import { payment } from '../models/payment.js';
-import mongoose from 'mongoose';
 import { createNotification } from '../controllers/notificationController.js';
 export const processPayment = async (req, res) => {
     try {
@@ -12,18 +11,6 @@ export const processPayment = async (req, res) => {
 
 export const getPayments = async (req, res) => {
     try {
-        const dbName = 'moveasy'; 
-        const collectionName = 'payments'; 
-
-        const db = mongoose.connection.db;
-        const collections = await db.listCollections().toArray();
-        const collectionExists = collections.some(c => c.name === collectionName);
-
-        if (!collectionExists) {
-            console.log(`Collection ${collectionName} does not exist in ${dbName}.`);
-            return res.status(404).json({ message: `Collection ${collectionName} does not exist in ${dbName}.` });
-        }
-
         const payments = await payment.find();
         if (payments.length === 0) {
             return res.status(404).json({ message: 'No payments found.' });
@@ -39,7 +26,7 @@ export const getPayments = async (req, res) => {
 
 export const getPaymentById = async (req, res) => {
     try {
-        const paymentdata = await payment.find({ orderId:req.params.orderId });
+        const paymentdata = await payment.find({ orderId: req.params.orderId });
         console.log(req.params.orderId);
         if (!paymentdata) {
             return res.status(404).json({ message: 'Payment not found' });

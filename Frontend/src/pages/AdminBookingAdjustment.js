@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Modal, Button, Form } from 'react-bootstrap';
@@ -15,7 +16,7 @@ function AdminBookingAdjustment() {
 
   const fetchBookings = async () => {
     try {
-      const response = await axios.get('http://localhost:3001/bookings');
+      const response = await axios.get(`${API_BASE}/bookings`);
       setBookings(response.data);
     } catch (error) {
       console.error('Error fetching bookings:', error);
@@ -39,7 +40,7 @@ function AdminBookingAdjustment() {
 
   const handleDelete = async (bookingId) => {
     try {
-      await axios.delete(`http://localhost:3001/bookings/${bookingId}`);
+      await axios.delete(`${API_BASE}/bookings/${bookingId}`);
       fetchBookings();  // Refresh the list after deletion
     } catch (error) {
       console.error('Error deleting booking:', error);
@@ -52,7 +53,7 @@ function AdminBookingAdjustment() {
 
   const handleSave = async () => {
     try {
-      await axios.put(`http://localhost:3001/bookings/${editingBooking._id}`, formData);
+      await axios.put(`${API_BASE}/bookings/${editingBooking._id}`, formData);
       setShowModal(false);
       fetchBookings();
     } catch (error) {

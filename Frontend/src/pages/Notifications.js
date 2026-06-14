@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -10,7 +11,7 @@ function Notifications() {
   useEffect(() => {
     // const fetchNotifications = async (email) => {
     //   try {
-    //     const response = await axios.get(`http://localhost:3001/notifications/${email}`);
+    //     const response = await axios.get(`${API_BASE}/notifications/${email}`);
     //     if (response.data && response.data.length === 0) {
     //       setError('No notifications found.');
     //       setNotificationData([]); // Ensure data is cleared if no notifications are found
@@ -27,7 +28,7 @@ function Notifications() {
     // };
     const fetchNotifications = async (email) => {
       try {
-        const response = await axios.get(`http://localhost:3001/notifications/${email}`);
+        const response = await axios.get(`${API_BASE}/notifications/${email}`);
         if (response.data && response.data.length === 0) {
           setError('No notifications found.');
           setNotificationData([]); // Ensure data is cleared if no notifications are found

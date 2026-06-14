@@ -1,5 +1,4 @@
 import { Pricing } from '../models/Pricing.js';
-import mongoose from 'mongoose';
 
 
 export const createPricingData = async (req, res) => {
