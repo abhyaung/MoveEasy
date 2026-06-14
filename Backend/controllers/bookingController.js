@@ -3,7 +3,6 @@ import { Pricing } from '../models/Pricing.js';
 import { Vehicle } from '../models/vehicle.js';
 // import { createNotification } from '../controllers/notificationController';
 import axios from 'axios';
-import mongoose from 'mongoose';
 
 // Ensure your API key is securely stored and accessed
 const googleMapsApiKey = process.env.GOOGLE_MAPS_API_KEY;
@@ -59,12 +58,6 @@ export const createBooking = async (req, res) => {
         // Extracting data from request
         const { Addressline1, Addressline2, city, Zip, DropAddressline1, DropAddressline2, Dropcity, DropZip, mode, vehicleType, status } = req.body;
 
-        // Check for existing bookings that might cause conflicts
-        // const existingBooking = await Booking.findOne({ $or: [{ email: req.body.email }, { phoneno: req.body.phoneno }, { Receiverphoneno: req.body.Receiverphoneno }] });
-        // if (existingBooking) {
-        //     return res.status(409).json({ message: "Booking with provided contact information already exists." });
-        // }
-
         // Calculate distance and store pricing details, getting back the ID of the pricing document
         console.log(vehicleType, 68);
         const pricingId = await calculateAndStoreDistance({ Addressline1, Addressline2, city, Zip }, { DropAddressline1, DropAddressline2, Dropcity, DropZip }, vehicleType, mode);
@@ -94,18 +87,6 @@ export const createBooking = async (req, res) => {
 };
 export const getBookings = async (req, res) => {
     try {
-        const dbName = 'moveasy';
-        const collectionName = 'bookings';
-
-        const db = mongoose.connection.db;
-        const collections = await db.listCollections().toArray();
-        const collectionExists = collections.some(c => c.name === collectionName);
-
-        if (!collectionExists) {
-            console.log(`Collection ${collectionName} does not exist in ${dbName}.`);
-            return res.status(404).json({ message: `Collection ${collectionName} does not exist in ${dbName}.` });
-        }
-
         const bookings = await Booking.find();
         if (bookings.length === 0) {
             return res.status(404).json({ message: 'No bookings found.' });
@@ -207,11 +188,11 @@ export const rejectedBooking = async (req, res) => {
 };
 
 export const getPendingBooking = async (req, res) => {
-    try{
+    try {
         const pendingBookings = await Booking.find({ status: 'Pending' });
         res.status(200).json(pendingBookings);
     }
-    catch{
+    catch (error) {
         console.error('Error getPendingBooking booking:', error);
         res.status(500).json({ message: 'Internal server error' });
     }
@@ -219,18 +200,6 @@ export const getPendingBooking = async (req, res) => {
 
 export const getApprovedBooking = async (req, res) => {
     try {
-        const dbName = 'moveasy';
-        const collectionName = 'bookings';
-
-        const db = mongoose.connection.db;
-        const collections = await db.listCollections().toArray();
-        const collectionExists = collections.some(c => c.name === collectionName);
-
-        if (!collectionExists) {
-            console.log(`Collection ${collectionName} does not exist in ${dbName}.`);
-            return res.status(404).json({ message: `Collection ${collectionName} does not exist in ${dbName}.` });
-        }
-
         // Assuming 'status' is the field representing the status of each booking
         const pendingBookings = await Booking.find({ status: 'Approved' });
 
@@ -247,18 +216,6 @@ export const getApprovedBooking = async (req, res) => {
 
 export const getRejectedBooking = async (req, res) => {
     try {
-        const dbName = 'moveasy';
-        const collectionName = 'bookings';
-
-        const db = mongoose.connection.db;
-        const collections = await db.listCollections().toArray();
-        const collectionExists = collections.some(c => c.name === collectionName);
-
-        if (!collectionExists) {
-            console.log(`Collection ${collectionName} does not exist in ${dbName}.`);
-            return res.status(404).json({ message: `Collection ${collectionName} does not exist in ${dbName}.` });
-        }
-
         // Assuming 'status' is the field representing the status of each booking
         const pendingBookings = await Booking.find({ status: 'Rejected' });
 
@@ -274,8 +231,6 @@ export const getRejectedBooking = async (req, res) => {
 }
 export const getCompletedBooking = async (req, res) => {
     try {
-     
-
         // Assuming 'status' is the field representing the status of each booking
         const pendingBookings = await Booking.find({ status: 'Completed' });
 
@@ -291,8 +246,7 @@ export const getCompletedBooking = async (req, res) => {
 }
 export const getBookingByBookingId = async (req, res) => {
     try {
-              
-        const booking = await Booking.find({ Bookingid: req.params.bookingId });
+        const booking = await Booking.find({ Bookingid: Number(req.params.bookingId) });
         if (!booking) {
             return res.status(404).json({ message: 'Booking not found' });
         }
@@ -304,5 +258,3 @@ export const getBookingByBookingId = async (req, res) => {
         res.status(500).json({ message: 'Internal server error' });
     }
 };
-
-

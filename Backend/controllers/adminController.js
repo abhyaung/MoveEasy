@@ -1,5 +1,4 @@
 import { AdminUser } from '../models/AdminUser.js';
-import mongoose from 'mongoose';
 
 export const createAdmin = async (req, res) => {
     try {
@@ -26,7 +25,7 @@ export const LoginAdmin = async (req, res) => {
             return res.status(401).send('Invalid email or password');
         }
 
-        // Compare passwords        
+        // Compare passwords
         if (user.password !== password) {
             return res.status(401).send('Invalid email or password');
         }

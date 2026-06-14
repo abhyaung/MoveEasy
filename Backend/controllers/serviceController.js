@@ -1,5 +1,4 @@
 import { service } from '../models/Service.js';
-import mongoose from 'mongoose';
 
 export const createService = async (req, res) => {
     try {
@@ -12,18 +11,6 @@ export const createService = async (req, res) => {
 
 export const getServices = async (req, res) => {
     try {
-        const dbName = 'moveasy'; 
-        const collectionName = 'services'; 
-
-        const db = mongoose.connection.db;
-        const collections = await db.listCollections().toArray();
-        const collectionExists = collections.some(c => c.name === collectionName);
-
-        if (!collectionExists) {
-            console.log(`Collection ${collectionName} does not exist in ${dbName}.`);
-            return res.status(404).json({ message: `Collection ${collectionName} does not exist in ${dbName}.` });
-        }
-
         const services = await service.find();
         if (services.length === 0) {
             return res.status(404).json({ message: 'No services found.' });
@@ -37,11 +24,11 @@ export const getServices = async (req, res) => {
 
 export const getServiceById = async (req, res) => {
     try {
-        const service = await service.findById(req.params.id);
-        if (!service) {
+        const serviceItem = await service.findById(req.params.id);
+        if (!serviceItem) {
             return res.status(404).json({ message: 'Service not found' });
         }
-        res.status(200).json(service);
+        res.status(200).json(serviceItem);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }

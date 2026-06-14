@@ -1,6 +1,5 @@
 // Import the Feedback model
 import { Feedback } from '../models/feedback.js';
-import mongoose from 'mongoose';
 
 // Function to create a ticket
 export const createTicket = async (req, res) => {

@@ -1,16 +1,14 @@
 import { delivery } from '../models/DeliveryPartner.js';
-import mongoose from 'mongoose';
 
 export const createDeliveryPartner = async (req, res) => {
     try {
+        const existing = await delivery.findOne({ email: req.body.email });
+        if (existing) {
+            return res.status(400).send("Email address already exists.");
+        }
         const newDeliveryPartner = await delivery.create(req.body);
         res.status(201).json(newDeliveryPartner);
     } catch (error) {
-        if (error.code === 11000 && error.keyPattern && error.keyPattern.email) {
-            // If the error is due to a duplicate email, return a specific error message
-            return res.status(400).send("Email address already exists.");
-        }
-        // For other errors, return a generic error message
         res.status(400).send(error.message);
     }
 }
@@ -24,7 +22,7 @@ export const loginDeliveryPartner = async (req, res) => {
             return res.status(401).send('Invalid email or password');
         }
 
-        // Compare passwords        
+        // Compare passwords
         if (user.password !== password) {
             return res.status(401).send('Invalid email or password');
         }
@@ -38,18 +36,6 @@ export const loginDeliveryPartner = async (req, res) => {
 
 export const getDeliveryPartners = async (req, res) => {
     try {
-        const dbName = 'moveasy';
-        const collectionName = 'deliveries';
-
-        const db = mongoose.connection.db;
-        const collections = await db.listCollections().toArray();
-        const collectionExists = collections.some(c => c.name === collectionName);
-
-        if (!collectionExists) {
-            console.log(`Collection ${collectionName} does not exist in ${dbName}.`);
-            return res.status(404).json({ message: `Collection ${collectionName} does not exist in ${dbName}.` });
-        }
-
         const deliveryPartners = await delivery.find();
         if (deliveryPartners.length === 0) {
             return res.status(404).json({ message: 'No delivery partners found.' });

@@ -1,5 +1,4 @@
 import { Vehicle } from '../models/vehicle.js';
-import mongoose from 'mongoose';
 
 export const getAllVehicles = async (req, res) => {
   try {

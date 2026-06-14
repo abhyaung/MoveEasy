@@ -1,27 +1,4 @@
-import mongoose from 'mongoose';
+import { model } from "../db/dynamo.js";
 
-const AdminUserSchema = new mongoose.Schema({
-
-    firstname: {
-        type: String,
-        required: true,
-    },
-    lastname: {
-        type: String,
-        required: true,
-    },
-    email: {
-        type: String,
-        required: true,
-        unique: true,
-    },
-    password: {
-        type: String,
-        required: [true, "Password is required"],
-    }
-
-}, { timestamps: true });
-export const AdminUser = mongoose.model("admin", AdminUserSchema);
-
-
-
+// Fields: firstname, lastname, email (unique — enforced in controller), password
+export const AdminUser = model("admin");
