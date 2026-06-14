@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -26,7 +27,7 @@ function DeliveryPartnerProfile() {
   const fetchPartner = async (partnerId) => {
     setIsLoading(true);
     try {
-      const response = await axios.get(`http://localhost:3001/deliverypartner/${partnerId}`);
+      const response = await axios.get(`${API_BASE}/deliverypartner/${partnerId}`);
       if (response.data) {
         setPartnerData({
           name: `${response.data.firstname} ${response.data.lastname}` || 'N/A',

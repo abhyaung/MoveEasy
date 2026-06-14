@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState } from 'react';
 import { Form, Button, Container, Row, Col, Alert } from 'react-bootstrap';
 
@@ -24,7 +25,7 @@ function TrackPackage() {
 
         try {
             // Dynamically build the URL with the bookingId
-            const url = `http://localhost:3001/bookings/book/${bookingId}`;
+            const url = `${API_BASE}/bookings/book/${bookingId}`;
             const response = await fetch(url);
             const data = await response.json();
 

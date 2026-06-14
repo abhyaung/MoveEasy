@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Form, Button, Card, Container } from 'react-bootstrap';
@@ -43,7 +44,7 @@ function DeliveryPartnerLogin() {
       };
 
       try {
-        const response = await fetch('http://localhost:3001/deliverypartner', {
+        const response = await fetch(`${API_BASE}/deliverypartner`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -82,7 +83,7 @@ function DeliveryPartnerLogin() {
         password: password
       }
       try {
-        const response = await fetch('http://localhost:3001/loginDeliveryPartner', { // Replace '/api/customers' with your actual API endpoint
+        const response = await fetch(`${API_BASE}/loginDeliveryPartner`, { // Replace '/api/customers' with your actual API endpoint
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

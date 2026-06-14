@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Button, Modal } from 'react-bootstrap';
@@ -47,7 +48,7 @@ const Payment = () => {
   // Function to post payment details to the server
   const submitPayment = async () => {
     try {
-      const response = await axios.post('http://localhost:3001/payments', {
+      const response = await axios.post(`${API_BASE}/payments`, {
         totalCost: totalPrice, 
         name: cardName,
         cardNumber, // Make sure you handle the card number securely

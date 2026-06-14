@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState } from 'react';
 import axios from 'axios';
 import { format } from 'date-fns';
@@ -10,7 +11,7 @@ const TransactionHistory = () => {
 
     const fetchTransaction = async () => {
         try {
-            const response = await axios.get(`http://localhost:3001/payments/${orderId}`);
+            const response = await axios.get(`${API_BASE}/payments/${orderId}`);
             setTransaction(response.data);
             console.log(response.data);
             setError('');

@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Form, Button, Card, Container } from 'react-bootstrap';
@@ -26,7 +27,7 @@ function AdminLogin() {
 
         //Upto this remove
         try {
-            const response = await fetch('http://localhost:3001/login-admin', {
+            const response = await fetch(`${API_BASE}/login-admin`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

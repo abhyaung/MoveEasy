@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Modal, Button, Form } from 'react-bootstrap';
@@ -14,7 +15,7 @@ function DeliveryPartnerManager() {
 
   const fetchPartners = async () => {
     try {
-      const response = await axios.get('http://localhost:3001/deliverypartner');
+      const response = await axios.get(`${API_BASE}/deliverypartner`);
       setPartners(response.data);
     } catch (error) {
       console.error('Error fetching delivery partners:', error);
@@ -39,7 +40,7 @@ function DeliveryPartnerManager() {
 
   const handleSave = async () => {
     try {
-      await axios.put(`http://localhost:3001/deliverypartner/${editingPartner._id}`, formData);
+      await axios.put(`${API_BASE}/deliverypartner/${editingPartner._id}`, formData);
       setEditingPartner(null);
       setShowModal(false);
       fetchPartners();
@@ -50,7 +51,7 @@ function DeliveryPartnerManager() {
 
   const handleDelete = async (partnerId) => {
     try {
-      await axios.delete(`http://localhost:3001/deliverypartner/${partnerId}`);
+      await axios.delete(`${API_BASE}/deliverypartner/${partnerId}`);
       fetchPartners();
     } catch (error) {
       console.error('Error deleting delivery partner:', error);

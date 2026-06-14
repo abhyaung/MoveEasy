@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -22,7 +23,7 @@ function History() {
   //     return;
   //   }
   //   try {
-  //     const response = await axios.get(`http://localhost:3001/bookings/customers/${customerEmail}`);
+  //     const response = await axios.get(`${API_BASE}/bookings/customers/${customerEmail}`);
   //     console.log(response.data);
   //     setBookingData(response.data);
   //   } catch (error) {
@@ -38,7 +39,7 @@ function History() {
       return;
     }
     try {
-      const response = await axios.get(`http://localhost:3001/bookings/customers/${customerEmail}`);
+      const response = await axios.get(`${API_BASE}/bookings/customers/${customerEmail}`);
       console.log(response.data);
       // Sort the bookings by the createdAt field in descending order
       const sortedBookings = response.data.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));

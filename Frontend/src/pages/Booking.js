@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '../Booking.css';
@@ -41,7 +42,7 @@ function Booking() {
   useEffect(() => {
     const fetchVehicleTypes = async () => {
       try {
-        const response = await fetch('http://localhost:3001/vehicles');  // Adjust the endpoint as necessary
+        const response = await fetch(`${API_BASE}/vehicles`);  // Adjust the endpoint as necessary
         if (!response.ok) {
           throw new Error(`HTTP error! Status: ${response.status}`);
         }
@@ -78,7 +79,7 @@ function Booking() {
     };
 
     try {
-      const response = await fetch('http://localhost:3001/bookings', {
+      const response = await fetch(`${API_BASE}/bookings`, {
         method: 'POST', // Specify the request method
         headers: {
           'Content-Type': 'application/json', // Set the content type header

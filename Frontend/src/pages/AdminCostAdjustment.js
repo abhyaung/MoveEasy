@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -17,7 +18,7 @@ function AdminCostAdjustment() {
 
   const fetchVehicles = async () => {
     try {
-      const response = await axios.get('http://localhost:3001/vehicles');
+      const response = await axios.get(`${API_BASE}/vehicles`);
       setVehicles(response.data);
     } catch (error) {
       console.error('Error fetching vehicles:', error);
@@ -42,7 +43,7 @@ function AdminCostAdjustment() {
 
   const handleSave = async () => {
     try {
-      const response = await axios.put(`http://localhost:3001/vehicles/pricing`, formData);
+      const response = await axios.put(`${API_BASE}/vehicles/pricing`, formData);
       if (response.status === 200) {
         fetchVehicles();  // Refresh the list to show updated data
         setShowModal(false);

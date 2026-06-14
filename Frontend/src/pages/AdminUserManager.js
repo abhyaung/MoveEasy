@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Modal, Button, Form } from 'react-bootstrap';
@@ -14,7 +15,7 @@ function UserManager() {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get('http://localhost:3001/customers');
+      const response = await axios.get(`${API_BASE}/customers`);
       setUsers(response.data);
     } catch (error) {
       console.error('Error fetching users:', error);
@@ -35,7 +36,7 @@ function UserManager() {
 
   const handleDelete = async (userId) => {
     try {
-      await axios.delete(`http://localhost:3001/customers/${userId}`);
+      await axios.delete(`${API_BASE}/customers/${userId}`);
       const updatedUsers = users.filter(user => user._id !== userId);
       setUsers(updatedUsers);
     } catch (error) {
@@ -49,7 +50,7 @@ function UserManager() {
 
   const handleSave = async () => {
     try {
-      await axios.put(`http://localhost:3001/customers/${editingUser._id}`, formData);
+      await axios.put(`${API_BASE}/customers/${editingUser._id}`, formData);
       setEditingUser(null);
       fetchUsers();
       setShowModal(false);

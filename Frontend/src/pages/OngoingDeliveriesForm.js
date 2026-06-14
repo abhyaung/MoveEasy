@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -20,7 +21,7 @@ function OngoingDeliveriesForm() {
 
   const fetchApprovedBookings = async () => {
     try {
-      const response = await axios.get('http://localhost:3001/approved-booking');
+      const response = await axios.get(`${API_BASE}/approved-booking`);
       setBookings(response.data);
     } catch (error) {
       console.error('Error fetching bookings:', error);
@@ -33,7 +34,7 @@ function OngoingDeliveriesForm() {
     ? `Your delivery has been completed.` 
     : `Your delivery is in progress.`;
 
-    await axios.post('http://localhost:3001/notifications', {
+    await axios.post(`${API_BASE}/notifications`, {
       title: `Booking ${action}`,
       message,
       recipientEmail: booking.email,
@@ -44,7 +45,7 @@ function OngoingDeliveriesForm() {
 
   const handleComplete = async (booking) => {
     try {
-      const response = await axios.post('http://localhost:3001/complete-booking', { bookingId: booking._id });
+      const response = await axios.post(`${API_BASE}/complete-booking`, { bookingId: booking._id });
       if (response.status === 200) {
         // Successfully completed booking, handle accordingly
         console.log('Booking completed:', booking);

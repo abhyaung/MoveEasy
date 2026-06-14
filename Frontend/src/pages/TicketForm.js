@@ -1,3 +1,4 @@
+import { API_BASE } from '../config';
 import React, { useState } from 'react';
 
 function TicketForm() {
@@ -6,7 +7,7 @@ function TicketForm() {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        const response = await fetch('http://localhost:3001/tickets', {
+        const response = await fetch(`${API_BASE}/tickets`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ content: issue, type: 'ticket', email })
