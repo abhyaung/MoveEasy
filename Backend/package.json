@@ -3,6 +3,7 @@
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.665.0",
     "@aws-sdk/lib-dynamodb": "^3.665.0",
+    "@vendia/serverless-express": "^4.12.6",
     "axios": "^1.6.8",
     "body-parser": "^1.20.2",
     "cors": "^2.8.5",
